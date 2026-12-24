@@ -1,31 +1,24 @@
-# Todo App List
-You're given some existing HTML for a Todo List app. Your goal is to add and improve its functionality.
+# checklist
 
-## Part 1: Basic Functionality
+A simple checklist. Cross something out and it breaks into letters that pile up at the bottom of the page. Click a letter and its task flies back together.
 
-### Requirements
-- Users should be able to add new tasks by clicking the "Submit" button or pressing "Enter" when focused on the input field.
-- Once a task is added, the input field should automatically clear. 
-- Each task should have a "Delete" button, allowing users to remove tasks from the list.
+- Drag across a task to cross it out, click it to edit, paste several lines to add them all
+- Fewer tasks, bigger letters
+- Saved in the browser, in sync between tabs
+- "Take it anywhere" gives the list a link and a QR code. Every device with the link sees the same list, live, and can edit it
 
-## Part 2: Validations & Persistence
-### Requirements
-#### Validations
-- Users should not be able to submit empty tasks. 
-- Prevent users from adding duplicate tasks.
+## Where shared lists are kept
 
-#### State Persistence
-- After a task is added, it should persist even after the page is reloaded. 
-- Tasks should reappear in the order as they were before.
+There is no account, database or backend. Each list makes up a random secret and everything comes from it: a signing key (where the list is stored) and an encryption key (who can read it). The list is compressed, encrypted in the browser with AES-GCM, and left on six public [Nostr](https://nostr.com) relays. The link carries the secret after the `#`, which browsers never send to a server.
 
-## Part 3: Advanced Task Management
-### Requirements
-#### Task Prioritization:
-- Add the ability for users to mark tasks as "High Priority." High-priority tasks should automatically move to the top of the list.
+Anyone with the link can read and change the list, so treat it like a key. Relays are free and promise nothing, so every device keeps its own copy and puts the list back if a relay loses it. Changes merge per task, newest wins.
 
-#### Real-Time Synchronization Across Tabs:
-- Ensure that tasks stay synchronized across multiple open tabs in real time. If a user modifies the task list (adds, deletes, edits, or reorders tasks) in one tab, the changes should immediately reflect in other open tabs without requiring a page reload. 
+## Develop
 
-## Notes
-- The focus of this question is on functionality, not the styling. There's no need to write any custom CSS.
-- You may modify the markup (e.g. adding ids, data attributes, replacing some tags, etc), but the result should remain the same visually.
+```
+yarn
+yarn dev
+yarn build
+```
+
+The contents of `dist/` are what [patgarcia/checklist](https://github.com/patgarcia/checklist) serves at https://patricio.work/checklist/. Built with TypeScript, React, Matter.js and nostr-tools.
